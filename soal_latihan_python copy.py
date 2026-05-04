@@ -26,6 +26,10 @@ Buatlah program yang menerima input sebuah angka, kemudian tentukan:
 - Apakah angka tersebut adalah angka 0
 
 Gunakan logical operator (and, or) untuk menggabungkan kondisi.
+
+Tampilkan:
+- "Angka [angka] adalah genap dan positif"
+- "Angka yang anda masukkan adalah 0"
 """
 
 
@@ -43,6 +47,7 @@ kemudian tentukan grade-nya:
 Jika nilai A atau B, tampilkan "Selamat!"
 Jika nilai C, tampilkan "Lumayan"
 Jika nilai D atau E, tampilkan "Harus belajar lebih keras!"
+Jika nilai di luar 0-100, tampilkan "Nilai tidak valid"
 """
 
 
@@ -56,6 +61,13 @@ Buatlah program menggunakan for loop yang:
 3. Menghitung rata-rata bilangan genap
 
 Gunakan range() untuk membuat loopnya.
+
+
+
+Tampilkan : 
+- jumlah bilangan genap dari 1 sampai 50 (contoh 1 - 10 = 2, 4, 6, 8, 10 = 5 bilangan genap)
+- total jumlah bilangan genap (contoh 2 + 4 + 6 + 8 + 10 = 30)
+- rata-rata bilangan genap (contoh 30 / 5 = 6)
 """
 
 
@@ -66,7 +78,7 @@ SOAL 5: Tabel Perkalian (Nested Loop)
 Buatlah program yang menampilkan tabel perkalian dengan format:
 - Inputan user untuk angka berapa (1-10)
 - Tampilkan perkalian dari 1 sampai 10
-- Gunakan nested loop untuk membuat tabel 5x5
+
 
 Contoh input 3:
 3 x 1 = 3
@@ -74,7 +86,13 @@ Contoh input 3:
 ...
 3 x 10 = 30
 """
+input = int(input("Masukkan angka (1-10): ")) 
 
+if input < 1 or input > 10:
+    print("Input tidak valid, masukkan angka antara 1 dan 10.")
+else:  
+    for i in range(1, 11):
+        print(f"{input} x {i} = {input * i}")
 
 """
 SOAL 6: Manipulasi String (String Method)
@@ -105,6 +123,7 @@ Contoh:
 nama_siswa = ["Andi", "Budi", "Citra", "Doni", "Eka"]
 nilai_siswa = {"Andi": 85, "Budi": 90, "Citra": 78, "Doni": 92, "Eka": 88}
 """
+# sum(nilai_siswa.values())
 
 
 
@@ -119,6 +138,51 @@ Buatlah beberapa fungsi:
 5. Panggil fungsi dengan contoh nilai
 """
 
+def jumlah(angka_1 , angka_2):
+    hasil = angka_1 + angka_2
+    return hasil
+
+
+
+hasil = jumlah(5, 10)
+print(f"Hasil penjumlahan: {hasil}")
+
+def is_prima(angka):
+    # kalau kurang dari 2, dia pasti bukan bilangan prima
+    if angka < 2 : 
+        return False 
+    
+
+# 36 , Akar dari 36 ==> 6 (2, 18), (3, 12),(4, 9), (6, 6)
+# angka 5 % i == 0 
+# 9 
+# cek dasar : 9 < 2? tidak, lanjut..... 
+# hitung batas : akar 9 = 3. range nya (batasnya)_ adalah range(2,4)
+# iterasi 1 : 9 % 2 = 1 chance bilangan prima 
+# iterasi 2 : 9 % 3 = 0 --. bukan prima
+
+
+# range (2, 5)
+# iterasi 17 % 2 = 1
+# iterasi 17 % 3 = 1
+# iterasi 17 % 4 = 1
+
+
+
+
+# Faktorial 
+# fungsi untuk menghitung faktorial dari sebuah angka dan menampilkan dengan format 5! = 5 x 4 x 3 x 2 x 1 = 120
+for i in range(1, 6):
+    print(f"{i}! = ", end="")
+    faktorial = 1
+    for j in range(i, 0, -1):
+        faktorial *= j
+        print(f"{j}", end="")
+        if j > 1:
+            print(" x ", end="")
+    print(f" = {faktorial}")
+   
+   
 
 """
 SOAL 9: Class dan Object (OOP Dasar)
